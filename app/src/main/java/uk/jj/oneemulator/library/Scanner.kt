@@ -31,9 +31,9 @@ sealed class Node {
     abstract fun bytes(): Bytes
     val ext: String get() = name.substringAfterLast('.', "").lowercase()
 
-    class Doc(private val c: Context, private val tree: Uri, val docId: String, override val name: String, override val size: Long, override val isDir: Boolean, override val modified: Long = 0) : Node() {
+    class Doc(private val c: Context, private val tree: Uri, val docId: String, override val name: String, override val size: Long, override val isDir: Boolean, override val modified: Long = 0, private val parent: String = "") : Node() {
         val uri: Uri get() = DocumentsContract.buildDocumentUriUsingTree(tree, docId)
-        override val location: String get() = uri.toString()
+        override val location: String by lazy(LazyThreadSafetyMode.NONE) { Where.of(uri, parent, name) }
         override fun children(): List<Node> {
             val kids = DocumentsContract.buildChildDocumentsUriUsingTree(tree, docId)
             val out = ArrayList<Node>()
@@ -43,7 +43,7 @@ sealed class Node {
             cur.use {
                 while (it.moveToNext()) {
                     val dir = it.getString(3) == DocumentsContract.Document.MIME_TYPE_DIR
-                    out += Doc(c, tree, it.getString(0), it.getString(1) ?: "", if (it.isNull(2)) 0 else it.getLong(2), dir, if (it.isNull(4)) 0 else it.getLong(4))
+                    out += Doc(c, tree, it.getString(0), it.getString(1) ?: "", if (it.isNull(2)) 0 else it.getLong(2), dir, if (it.isNull(4)) 0 else it.getLong(4), docId)
                 }
             }
             return out
@@ -113,7 +113,7 @@ object Scanner {
     suspend fun scan(c: Context, source: Source, overrides: Map<String, String>, hold: suspend () -> Unit = {}, progress: (ScanState) -> Unit): Result? = withContext(Dispatchers.IO) {
         val cache = ScanCache.open(c.cacheDir, source.id)
         // The player's own choices, by file (an archive's choice is stored with the name of the game inside it).
-        val chosen = overrides.entries.associate { fileOf(it.key) to it.value }
+        val chosen = overrides.entries.associate { Where.plain(fileOf(it.key)) to it.value }
         val root = Node.root(c, source.location) ?: return@withContext null
         val files = ArrayList<Pair<Node, String>>() // node, folder path
         var complete = true
@@ -150,7 +150,7 @@ object Scanner {
             hold()
             if ("$path/${n.name}".lowercase() in claimed) continue
             progress(ScanState(true, source.label, path.ifBlank { "/" }, out.size, checked, skipped = skipped))
-            val g = try { identify(n, path, source, chosen[n.location] ?: "", cache) { name -> byPath[Content.normalise("$path/${name.replace('\\', '/')}".lowercase())] } }
+            val g = try { identify(n, path, source, chosen[Where.plain(n.location)] ?: "", cache) { name -> byPath[Content.normalise("$path/${name.replace('\\', '/')}".lowercase())] } }
                 catch (e: Exception) { complete = false; skipped++; null } ?: continue
             out += g to path
         }
@@ -167,10 +167,10 @@ object Scanner {
 
     /** The identity a game is given: by its content (system and CRC) where known, else by where it is. */
     fun idFor(source: String, system: String, crc: String, location: String): String =
-        id(source, if (crc.isNotEmpty() && system != UNSORTED) "$system:$crc" else location)
+        id(source, if (crc.isNotEmpty() && system != UNSORTED) "$system:$crc" else Where.plain(location))
 
     /** The identity of a further copy of a game the same source already has: by where that copy is. */
-    fun copyId(source: String, location: String): String = id(source, "dup:$location")
+    fun copyId(source: String, location: String): String = id(source, "dup:${Where.plain(location)}")
 
     /**
      * Two entries must never share an identity (they'd share saves, and the screens need each to be distinct). When
@@ -178,7 +178,7 @@ object Scanner {
      */
     private fun uniqueIds(games: List<Game>, source: String): List<Game> {
         val seen = HashSet<String>()
-        return games.sortedBy { it.location }.map { g ->
+        return games.sortedBy { Where.plain(it.location) }.map { g ->
             if (seen.add(g.id)) g else { val alt = copyId(source, g.location); seen.add(alt); g.copy(id = alt) }
         }
     }

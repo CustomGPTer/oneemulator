@@ -162,7 +162,7 @@ object Library {
             val plain = Scanner.idFor(g.source, system, g.crc, g.location)
             // Another copy of the same game may already have this identity. The copy a scan comes to first has it, the other its own.
             val other = d.games.firstOrNull { it.id == plain && it.location != g.location }
-            val first = other == null || g.location < other.location
+            val first = other == null || Where.plain(g.location) < Where.plain(other.location)
             val fixed = Scanner.describe(g.copy(system = system, id = if (first) plain else Scanner.copyId(g.source, g.location)), sys, db)
             val bumped = if (other != null && first) other.copy(id = Scanner.copyId(other.source, other.location)) else null
             moves = listOfNotNull(if (bumped != null) other!! to bumped else null, g to fixed)
@@ -199,12 +199,12 @@ object Library {
             if (d.sources.none { it.id == sourceId }) return@update d
             val before = d.games.filter { it.source == sourceId }
             val byId = before.associateBy { it.id }
-            val byPlace = before.associateBy { it.location }
-            moves = games.mapNotNull { g -> byPlace[g.location]?.takeIf { it.id != g.id && (it.crc.isEmpty() || it.crc == g.crc) }?.let { it to g } }
-            val kept = games.map { g -> (byId[g.id] ?: byPlace[g.location])?.let { g.copy(added = it.added) } ?: g }
+            val byPlace = before.associateBy { Where.plain(it.location) }
+            moves = games.mapNotNull { g -> byPlace[Where.plain(g.location)]?.takeIf { it.id != g.id && (it.crc.isEmpty() || it.crc == g.crc) }?.let { it to g } }
+            val kept = games.map { g -> (byId[g.id] ?: byPlace[Where.plain(g.location)])?.let { g.copy(added = it.added) } ?: g }
             val merged = if (complete) kept else {
-                val ids = kept.map { it.id }.toSet(); val places = kept.map { it.location }.toSet()
-                before.filter { it.id !in ids && it.location !in places } + kept
+                val ids = kept.map { it.id }.toSet(); val places = kept.map { Where.plain(it.location) }.toSet()
+                before.filter { it.id !in ids && Where.plain(it.location) !in places } + kept
             }
             d.copy(
                 games = d.games.filter { it.source != sourceId } + merged,

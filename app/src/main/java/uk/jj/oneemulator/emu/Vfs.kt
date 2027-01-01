@@ -6,6 +6,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.DocumentsContract
 import android.system.Os
 import android.system.OsConstants
+import uk.jj.oneemulator.library.Where
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -33,19 +34,20 @@ object Vfs {
 }
 
 /**
- * The folder a document is in, reached through the folder the player picked. Files are found by name: straight away where
- * the phone's storage is behind it (its documents are named by their path), else by looking through the folder once.
+ * The folder a game's document is in, reached through the folder the player picked. Files are found by name, by looking
+ * through the folder once.
  */
-class DocFolder(private val c: Context, doc: Uri) : Vfs.Folder {
-    private val id = DocumentsContract.getDocumentId(doc)
-    private val authority = doc.authority!!
-    private val tree: Uri? = runCatching { DocumentsContract.buildTreeDocumentUri(authority, DocumentsContract.getTreeDocumentId(doc)) }.getOrNull()
+class DocFolder(private val c: Context, location: String) : Vfs.Folder {
+    private val self = Where.uri(location)
+    private val id = DocumentsContract.getDocumentId(self)
+    private val tree: Uri? = runCatching { DocumentsContract.buildTreeDocumentUri(self.authority!!, DocumentsContract.getTreeDocumentId(self)) }.getOrNull()
+    private val own = Where.name(location)
+    /** The folder's number, where the documents here aren't named by their path. */
+    private val number = Where.folder(location)
     private val parent = id.substringBeforeLast('/', id.substringBefore(':') + ":").let { if (it.endsWith(":")) it else "$it/" }
-    private val own = id.substringAfterLast('/').substringAfterLast(':')
-    private val self = doc
     private val known = ConcurrentHashMap<String, Uri>()
     private val absent = ConcurrentHashMap.newKeySet<String>()
-    /** Every file in one folder, by its name in lower case: sheets made on Windows don't always match a file's capitals. */
+    /** Everything in one folder, by its name in lower case: sheets made on Windows don't always match a file's capitals. */
     private val lists = ConcurrentHashMap<String, Map<String, Uri>>()
 
     private fun list(dirId: String): Map<String, Uri> = lists.getOrPut(dirId) {
@@ -57,12 +59,18 @@ class DocFolder(private val c: Context, doc: Uri) : Vfs.Folder {
         }.getOrNull() ?: emptyMap()
     }
 
+    /** What's in the folder [dir], counted from the game's own. Numbered folders are gone into one at a time. */
+    private fun inside(dir: String): Map<String, Uri> {
+        var at = number ?: return list(parent + if (dir.isEmpty()) "" else "$dir/")
+        for (d in dir.split('/')) if (d.isNotEmpty()) at = list(at)[d.lowercase()]?.let(DocumentsContract::getDocumentId) ?: return emptyMap()
+        return list(at)
+    }
+
     fun find(rel: String): Uri? {
         if (rel == own) return self
         known[rel]?.let { return it }
         if (rel in absent) return null
-        val dir = parent + rel.substringBeforeLast('/', "").let { if (it.isEmpty()) "" else "$it/" }
-        val u = list(dir)[rel.substringAfterLast('/').lowercase()]
+        val u = inside(rel.substringBeforeLast('/', ""))[rel.substringAfterLast('/').lowercase()]
         if (u == null) absent += rel else known[rel] = u
         return u
     }
@@ -70,10 +78,12 @@ class DocFolder(private val c: Context, doc: Uri) : Vfs.Folder {
     override fun open(rel: String): ParcelFileDescriptor? = find(rel)?.let { openSeekable(c, it) }
 
     companion object {
+        /** Whether a descriptor can be read in any order. (Only the tests change this.) */
+        internal var seeks: (ParcelFileDescriptor) -> Boolean = { p -> runCatching { Os.lseek(p.fileDescriptor, 0, OsConstants.SEEK_CUR); true }.getOrDefault(false) }
         /** A descriptor that can be read in any order, or null: a file that only streams (some cloud drives) has to be copied first. */
         fun openSeekable(c: Context, u: Uri): ParcelFileDescriptor? {
             val p = runCatching { c.contentResolver.openFileDescriptor(u, "r") }.getOrNull() ?: return null
-            if (runCatching { Os.lseek(p.fileDescriptor, 0, OsConstants.SEEK_CUR); true }.getOrDefault(false)) return p
+            if (seeks(p)) return p
             p.close(); return null
         }
     }

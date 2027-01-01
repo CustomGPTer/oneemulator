@@ -12,6 +12,7 @@ import uk.jj.oneemulator.library.Scanner
 import uk.jj.oneemulator.library.SevenZ
 import uk.jj.oneemulator.library.Smb
 import uk.jj.oneemulator.library.SmbNode
+import uk.jj.oneemulator.library.Where
 import uk.jj.oneemulator.library.ZipPick
 import java.io.File
 import java.io.InputStream
@@ -67,22 +68,25 @@ class Content(private val c: Context) {
         // Arcade sets are played zipped, as they are. Any other bare .7z has its game taken out.
         if (location.endsWith(".7z", true) && g.system != "arcade") return un7z(location, null, g)
         if (location.startsWith("smb://")) return network(location, g)
-        if (location.startsWith("content://")) return picked(Uri.parse(location), g)
+        if (location.startsWith("content://")) return picked(location, g)
         if (!File(location).isFile) stop(R.string.err_gone)
         return location
     }
 
-    /** A game in a folder the player picked: read in place. A file that only streams (some cloud drives) is copied first. */
-    private fun picked(uri: Uri, g: Game): String {
-        val name = runCatching { DocumentsContract.getDocumentId(uri) }.getOrDefault(uri.toString()).substringAfterLast('/').substringAfterLast(':')
-        val p = DocFolder.openSeekable(c, uri)
-        if (p != null) { p.close(); return Vfs.add("f${folders++}", DocFolder(c, uri)) + "/" + name }
-        val dir = stage(g); val out = File(dir, safeRel(name)); val info = documentInfo(uri)
-        val want = "$name|${info.first}|${info.second}"; val note = File(dir, ".source")
+    /**
+     * A game in a folder the player picked: read in place. Where files only stream (some cloud drives) it's copied first,
+     * with every file a disc needs.
+     */
+    private fun picked(location: String, g: Game): String {
+        val name = Where.name(location); val folder = DocFolder(c, location)
+        folder.open(name)?.let { it.close(); return Vfs.add("f${folders++}", folder) + "/" + name }
+        fun stream(rel: String) = folder.find(rel)?.let { runCatching { c.contentResolver.openInputStream(it) }.getOrNull() }
+        val dir = stage(g); val files = companions(name) { rel -> runCatching { stream(rel)?.use { it.readBytes().toString(Charsets.UTF_8) } }.getOrNull() }
+        val infos = files.associateWith { f -> folder.find(f)?.let(::documentInfo) }.filter { (rel, i) -> i != null || !optional(rel) }
+        val want = infos.entries.joinToString("\n") { (rel, i) -> "$rel|${i?.first}|${i?.second}" }; val note = File(dir, ".source"); val out = File(dir, safeRel(name))
         if (complete(dir) && out.isFile && note.isFile && note.readText() == want) return out.path
-        val input = runCatching { c.contentResolver.openInputStream(uri) }.getOrNull() ?: stop(R.string.err_gone)
-        startOver(dir); ensureRoom(info.first.coerceAtLeast(size(g)), g)
-        try { write(input, out, info.first, name) } catch (e: Exception) { startOver(dir); throw e }
+        startOver(dir); ensureRoom(infos.values.sumOf { it?.first?.coerceAtLeast(0) ?: 0 }.coerceAtLeast(size(g)), g)
+        try { for ((rel, i) in infos) write(stream(rel) ?: stop(R.string.err_gone), File(dir, safeRel(rel)), i?.first ?: -1, rel.substringAfterLast('/')) } catch (e: Exception) { startOver(dir); throw e }
         note.writeText(want); markComplete(dir)
         return out.path
     }
@@ -96,7 +100,7 @@ class Content(private val c: Context) {
 
     private fun stream(location: String): InputStream = when {
         location.startsWith("smb://") -> Smb.stream(Smb.parse(location) ?: stop(R.string.err_gone))
-        location.startsWith("content://") -> runCatching { c.contentResolver.openInputStream(Uri.parse(location)) }.getOrNull() ?: stop(R.string.err_gone)
+        location.startsWith("content://") -> runCatching { c.contentResolver.openInputStream(Where.uri(location)) }.getOrNull() ?: stop(R.string.err_gone)
         else -> File(location).takeIf { it.isFile }?.inputStream() ?: stop(R.string.err_gone)
     }
 

@@ -1,5 +1,7 @@
 package uk.jj.oneemulator
 
+import android.app.ActivityManager
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -38,24 +40,47 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(SystemBarStyle.dark(0), SystemBarStyle.dark(0))
         super.onCreate(state)
         Lock.hide(this)
-        // A file shared from another app opens in that app's own stack: it's handed to the real one (closing a paused game, which
-        // saves its place first), so there's only ever one library and one game.
-        if (state == null && intent?.action == Intent.ACTION_SEND && !isTaskRoot) { startActivity(Intent(intent).setClass(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_GRANT_READ_URI_PERMISSION)); finish(); return }
+        if (state == null && elsewhere()) { overridePendingTransition(0, 0); return }
         // The opening plays when the app is really started, not when it comes back or the phone is turned.
         val fresh = state == null && !opened
         opened = true
+        // Android closed the library to make room for the game: back to the page that was open.
+        state?.getStringArrayList(PAGES)?.let(Nav::restore)
         setContent { OneRoot(opening = fresh && Store.settings.value.intro) }
         if (state == null) take(intent)
     }
 
+    override fun onSaveInstanceState(out: Bundle) { super.onSaveInstanceState(out); out.putStringArrayList(PAGES, Nav.keep()) }
+
     override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); take(i) }
 
-    /** A game file shared to the app is copied in and its page opened. */
+    /** There's only ever one library and one game. True when this copy isn't the one to use, and has closed. */
     @Suppress("DEPRECATION")
+    private fun elsewhere(): Boolean {
+        // A file shared from another app opens in that app's own stack: it's handed to the real one (closing a paused game,
+        // which saves its place first).
+        if (intent.action == Intent.ACTION_SEND) {
+            val u = shared(intent); finish()
+            if (u != null) startActivity(front(this).putExtra(SHARED, u).apply { clipData = ClipData.newRawUri(null, u) }.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+            return true
+        }
+        // First opened by an installer's Open button, say, and then by its icon, Android lays a second library over the
+        // game that's still there. What was open is what's wanted.
+        if (isTaskRoot || intent.hasExtra(ContinueWidget.EXTRA) || intent.hasExtra(SHARED)) return false
+        val ours = getSystemService(ActivityManager::class.java).appTasks.any { t -> runCatching { t.taskInfo.let { it.taskId == taskId && it.numActivities > 1 && it.baseActivity?.packageName == packageName } }.getOrDefault(false) }
+        if (ours) finish()
+        return ours
+    }
+
+    @Suppress("DEPRECATION")
+    private fun shared(i: Intent): Uri? = (if (i.action == Intent.ACTION_SEND) Intent.EXTRA_STREAM else SHARED).let { k -> if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(k, Uri::class.java) else i.getParcelableExtra(k) }
+
+    /** A game tapped on the home screen is started. A game file shared to the app is copied in and its page opened. */
     private fun take(i: Intent?) {
-        if (i?.action == ContinueWidget.PLAY) { i.getStringExtra(ContinueWidget.EXTRA)?.let { if (Library.game(it) != null) { Nav.reset(); Play.waiting = it } }; i.action = Intent.ACTION_MAIN; return }
-        if (i?.action != Intent.ACTION_SEND) return
-        val u = (if (Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java) else i.getParcelableExtra(Intent.EXTRA_STREAM)) ?: return
+        // Opened again from the list of recent apps, it isn't being asked for a second time.
+        if (i == null || i.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        i.getStringExtra(ContinueWidget.EXTRA)?.let { if (Library.game(it) != null) { Nav.reset(); Play.waiting = it }; i.removeExtra(ContinueWidget.EXTRA); return }
+        val u = shared(i) ?: return; i.removeExtra(SHARED)
         Sources.importFiles(this, listOf(u)) { g -> if (g != null) Nav.open(Page.Game(g.id)) else Nav.open(Page.Add) }
     }
 
@@ -71,10 +96,12 @@ class MainActivity : ComponentActivity() {
         super.onStart(); Lock.back()
         Sources.playing.value = false
         // What was played, and any choices made in the pause menu. A game that ended by itself is owned up to.
+        // (Always read again: a game on another phone isn't in the log, but its pause menu has the same choices.)
+        Store.play.reload()
         val plays = PlayLog.take(this)
-        if (plays.isNotEmpty()) { Store.play.reload(); plays.forEach { Store.markPlayed(it.game, it.seconds, it.at) }; Covers.version.value++; Backup.run(this) }
+        if (plays.isNotEmpty()) { plays.forEach { Store.markPlayed(it.game, it.seconds, it.at) }; Covers.version.value++; Backup.run(this) }
         ContinueWidget.refresh(this)
-        Crash.take(this)?.let { Store.play.reload(); Covers.version.value++; Play.note = getString(R.string.game_crashed, it) }
+        Crash.take(this)?.let { Covers.version.value++; Play.note = getString(R.string.game_crashed, it) }
         // New files in the folders show up by themselves. Only files that changed are read, so this is quick.
         val now = System.currentTimeMillis()
         if (Library.data.value.sources.isNotEmpty() && now - lastLook > 60_000) { lastLook = now; Sources.scanAll(this) }
@@ -99,5 +126,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() { super.onStop(); Store.flushAll(); Library.store.flush(); ContinueWidget.refresh(this) }
 
-    companion object { private var opened = false; private var lastLook = 0L }
+    companion object {
+        /** Opens the library just as its icon does. Asked for in any other way, the icon would later open a second one over the game. */
+        fun front(c: Context): Intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClass(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        private const val SHARED = "shared"; private const val PAGES = "pages"
+        private var opened = false; private var lastLook = 0L
+    }
 }

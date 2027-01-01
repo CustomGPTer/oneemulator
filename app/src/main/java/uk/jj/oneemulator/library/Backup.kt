@@ -115,8 +115,7 @@ object Backup {
         if (runCatching { c.contentResolver.takePersistableUriPermission(u, rw) }.isFailure) return false
         val old = copies.value.folder; val id = runCatching { DocumentsContract.getTreeDocumentId(u) }.getOrDefault("")
         // The folder's own name, as the phone shows it.
-        val name = runCatching { c.contentResolver.query(DocumentsContract.buildDocumentUriUsingTree(u, id), arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null } }.getOrNull()
-        copies.set(Copies(u.toString(), name?.takeIf { it.isNotBlank() } ?: id.substringAfter(':').trimEnd('/').substringAfterLast('/').ifEmpty { id.substringBefore(':') }))
+        copies.set(Copies(u.toString(), Sources.folderName(c, u) ?: id.substringAfter(':').trimEnd('/').substringAfterLast('/').ifEmpty { id.substringBefore(':') }))
         if (old.isNotEmpty() && old != u.toString()) let(c, old)
         run(c); return true
     }

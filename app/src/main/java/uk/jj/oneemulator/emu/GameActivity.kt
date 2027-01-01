@@ -248,11 +248,14 @@ class GameActivity : ComponentActivity() {
     /** The phone's video recorder kept giving up, or something else had it. */
     var clipBroke by mutableStateOf(false); internal set
     private var mends = 0
+    /** Goes up each time it's turned on or off, so a recorder that's ready too late is let go of. */
+    private var filmAsk = 0
     var clipBusy by mutableStateOf(false); internal set
     /** The clip just saved, so it can be shared. */
     var clipSaved by mutableStateOf<android.net.Uri?>(null); internal set
     val clipSeconds: Int get() = clip?.seconds ?: 0
     private fun film(on: Boolean) {
+        val ask = ++filmAsk; if (!on) filmSoon = false
         if (!on) { val c = clip ?: return; clip = null; clipOn = false; painter?.record(null); painter?.post { Native.clipSound(false); c.stop() }; return }
         if (clip != null || !Store.play.value.clips || !Engines.films(this, sys)) return
         painter?.post {
@@ -260,7 +263,7 @@ class GameActivity : ComponentActivity() {
             // A fresh one takes over, a few times at most.
             val c = Clip(this) { runOnUiThread { if (clip != null && clip === mine) { film(false); if (++mends <= 3) film(true) else clipBroke = true } } }; mine = c
             if (!c.start(Native.shape().coerceIn(0.4f, 3f))) { c.stop(); runOnUiThread { clipBroke = true }; return@post }
-            Native.clipSound(true); runOnUiThread { if (isFinishing) c.stop() else { clip = c; clipOn = true; painter?.record(c) } }
+            Native.clipSound(true); runOnUiThread { if (isFinishing || ask != filmAsk) { painter?.post { Native.clipSound(false) }; c.stop() } else { clip = c; clipOn = true; painter?.record(c) } }
         }
     }
     fun chooseClips(on: Boolean) { clipDropped = false; clipBroke = false; mends = 0; keep { it.copy(clips = on) }; film(on) }
@@ -302,6 +305,8 @@ class GameActivity : ComponentActivity() {
         if (!on || !running) return
         painter?.post {
             val hz = Native.fps(); runOnUiThread {
+                // Tapped twice before the first had been seen to.
+                if (party != null || isFinishing) return@runOnUiThread
                 val h = PartyHost(this, game, hz, { input.limit }, { input.taken() }, { p, m, x -> input.remote(p, m, x) }) { came, left -> runOnUiThread {
                     val x = party ?: return@runOnUiThread; partyCode = x.code; partyPeople = x.people
                     if (came != null) flash(getString(R.string.party_came, came)) else if (left != null) flash(getString(R.string.party_left, left))
@@ -639,7 +644,7 @@ class GameActivity : ComponentActivity() {
             if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) { clockOn(); feel() } else painter?.post { Native.setPaused(true); Native.background(true) }
             filmSoon = true
             // Put back after being closed in the background: paused, as it would have been.
-            if (putBack && !waitingLoad || Lock.locked.value) openMenu()
+            if (putBack && !waitingLoad || Lock.locked.value) { putBack = false; openMenu() }
         }
     }
 
@@ -780,6 +785,8 @@ class GameActivity : ComponentActivity() {
         while (isActive) {
             delay(100); val r = Native.lastLoad(); if (r == 2) continue
             waitingLoad = false; if (r != 0) painter?.post { settle(l, r) }
+            // Put back after being closed in the background: paused, now that it's back where it was.
+            if (putBack) { putBack = false; openMenu() }
             return@launch
         }
     }
@@ -851,6 +858,8 @@ class GameActivity : ComponentActivity() {
 
     fun saveSlot(n: Int) {
         if (busySlot != 0) return
+        // Until the last moment is in, there's only a game starting up to save.
+        if (waitingLoad) { flash(getString(R.string.moment_loading)); return }
         busySlot = n
         lifecycleScope.launch(Dispatchers.IO) {
             val ok = capture()?.let { m -> runCatching { writer.submit<Boolean> { writeMoment(m, Saves.slot(game, n), Saves.slotShot(game, n)) }.get() }.getOrDefault(false) } ?: false
@@ -1040,6 +1049,8 @@ class GameActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         painter?.unpause()
+        // A television is let go of while the game's away. (Android only counts the game as on screen again once onStart is over.)
+        television()
         if (phase == Phase.PLAYING) { val hz = displayRate(); painter?.post { Native.setDisplayRate(hz); Native.background(false) } }
         if (running && !quitting) {
             Crash.playing(this, game.title)
@@ -1050,7 +1061,7 @@ class GameActivity : ComponentActivity() {
         wentAway = false
     }
 
-    override fun onStart() { super.onStart(); Lock.back(); television() }
+    override fun onStart() { super.onStart(); Lock.back() }
 
     override fun onStop() { super.onStop(); wentAway = true; television() }
 

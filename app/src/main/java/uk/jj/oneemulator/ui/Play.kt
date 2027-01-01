@@ -34,6 +34,7 @@ import uk.jj.oneemulator.library.GameSystem
 import uk.jj.oneemulator.library.Library
 import uk.jj.oneemulator.library.Partner
 import uk.jj.oneemulator.library.Sources
+import uk.jj.oneemulator.library.Where
 
 /** Starting games, and the few messages that can come of it. */
 object Play {
@@ -90,22 +91,22 @@ object Play {
         Sound.play(Sound.Fx.LAUNCH)
         // One in a zipped file, or that has to be installed there first, can't be handed over as it is.
         val files = (listOf(g.location) + g.discs).distinct().map { handed(c, it) }.takeIf { null !in it && g.fileName.substringAfterLast('.', "").lowercase() !in setOf("cia", "wad") }?.filterNotNull()
-        if (files != null && g.fileName.endsWith(".cue", true)) MainScope().launch { hand(c, g, p, files + withContext(Dispatchers.IO) { beside(c, files.first()) }) }
+        if (files != null && g.fileName.endsWith(".cue", true)) MainScope().launch { hand(c, g, p, files + withContext(Dispatchers.IO) { beside(c, g.location) }) }
         else hand(c, g, p, files)
     }
 
     /** A game's file as another app can be given it. */
     private fun handed(c: Context, at: String): Uri? = when {
         Scanner.archiveEnd(at) != null -> null
-        at.startsWith("content://") -> Uri.parse(at)
+        at.startsWith("content://") -> Where.uri(at)
         else -> runCatching { androidx.core.content.FileProvider.getUriForFile(c, "uk.jj.oneemulator.games", java.io.File(at)) }.getOrNull()
     }
 
     /** The files a cue sheet names, beside it in the same folder. */
-    private fun beside(c: Context, cue: Uri): List<Uri> = runCatching {
-        val id = DocumentsContract.getDocumentId(cue); val folder = id.substringBeforeLast('/', "")
-        val text = c.contentResolver.openInputStream(cue)!!.use { i -> val b = ByteArray(1 shl 16); var n = 0; while (n < b.size) { val r = i.read(b, n, b.size - n); if (r < 0) break; n += r }; String(b, 0, n) }
-        if (folder.isEmpty()) emptyList() else uk.jj.oneemulator.emu.Content.cueFiles(text).distinct().map { DocumentsContract.buildDocumentUriUsingTree(cue, folder + "/" + uk.jj.oneemulator.emu.Content.safeRel(it)) }
+    private fun beside(c: Context, cue: String): List<Uri> = runCatching {
+        val text = (if (cue.startsWith("content://")) c.contentResolver.openInputStream(Where.uri(cue))!! else java.io.File(cue).inputStream()).use { i -> val b = ByteArray(1 shl 16); var n = 0; while (n < b.size) { val r = i.read(b, n, b.size - n); if (r < 0) break; n += r }; String(b, 0, n) }
+        val folder = if (cue.startsWith("content://")) uk.jj.oneemulator.emu.DocFolder(c, cue) else null
+        uk.jj.oneemulator.emu.Content.cueFiles(text).distinct().map(uk.jj.oneemulator.emu.Content::safeRel).mapNotNull { n -> if (folder != null) folder.find(n) else java.io.File(java.io.File(cue).parentFile, n).takeIf { it.isFile }?.let { handed(c, it.path) } }
     }.getOrDefault(emptyList())
 
     /** What PSX2 Pro, Wee Pro and 3DS Pro answer to. */

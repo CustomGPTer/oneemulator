@@ -19,7 +19,6 @@ import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Icon
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
@@ -47,9 +46,9 @@ class ContinueWidget : AppWidgetProvider() {
     override fun onAppWidgetOptionsChanged(c: Context, m: AppWidgetManager, id: Int, o: Bundle) = onUpdate(c, m, intArrayOf(id))
 
     companion object {
-        const val PLAY = "uk.jj.oneemulator.PLAY"; const val EXTRA = "game"
-        /** What a tap opens: the game, by way of the library (and its lock). Each needs an address of its own or Android would treat them as one. */
-        fun play(c: Context, g: Game): Intent = Intent(c, MainActivity::class.java).setAction(PLAY).setData(Uri.parse("oneemulator://play/${g.id}")).putExtra(EXTRA, g.id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        const val EXTRA = "game"
+        /** What a tap opens: the game, by way of the library (and its lock). */
+        fun play(c: Context, g: Game): Intent = MainActivity.front(c).putExtra(EXTRA, g.id)
 
         private fun recent(n: Int): List<Game> { if (Lock.on) return emptyList(); val by = Library.data.value.games.associateBy { it.id }; return Store.player.value.recent.mapNotNull(by::get).take(n) }
 
@@ -76,7 +75,7 @@ class ContinueWidget : AppWidgetProvider() {
             v.setTextViewTextSize(R.id.w_title, android.util.TypedValue.COMPLEX_UNIT_SP, if (w < 170) 14f else 17f)
             v.setContentDescription(R.id.w_back, g?.let { c.getString(R.string.widget_play, it.title) } ?: c.getString(R.string.app_name))
             v.setViewVisibility(R.id.w_play, if (g != null && w >= 150) View.VISIBLE else View.GONE)
-            v.setOnClickPendingIntent(R.id.w_back, open(g?.let { play(c, it) } ?: Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), 0))
+            v.setOnClickPendingIntent(R.id.w_back, open(g?.let { play(c, it) } ?: MainActivity.front(c).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK), 0))
             listOf(R.id.w_two, R.id.w_three).forEachIndexed { i, x -> val b = beside.getOrNull(i)
                 v.setViewVisibility(x, if (b != null) View.VISIBLE else View.GONE)
                 if (b != null) { v.setImageViewBitmap(x, cover(b, ((h - 24) * 0.74f * k).toInt(), ((h - 24) * k).toInt(), 12 * k)); v.setContentDescription(x, c.getString(R.string.widget_play, b.title)); v.setOnClickPendingIntent(x, open(play(c, b), i + 1)) }

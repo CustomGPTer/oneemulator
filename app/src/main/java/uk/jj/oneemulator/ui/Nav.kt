@@ -39,6 +39,14 @@ object Nav {
     fun open(p: Page) { if (top == p) return; back = false; stack.add(p) }
     fun close(): Boolean { if (stack.isEmpty()) return false; back = true; stack.removeAt(stack.lastIndex); return true }
     fun go(t: Tab) { back = t.ordinal < tab.ordinal; if (stack.isNotEmpty()) { back = true; stack.clear() }; tab = t }
+    /** The tab and the pages on it, as words, for when Android closes the library and puts it back. */
+    fun keep(): ArrayList<String> = arrayListOf(tab.name).apply { stack.forEach { p -> add(when (p) { is Page.Game -> "game:${p.id}"; is Page.System -> "system:${p.id}"; else -> p.toString() }) } }
+    fun restore(from: List<String>) {
+        if (stack.isNotEmpty() || tab != Tab.HOME || from.isEmpty()) return
+        tab = Tab.entries.firstOrNull { it.name == from[0] } ?: Tab.HOME; back = false
+        val plain = listOf(Page.Search, Page.Add, Page.Licences, Page.Controllers, Page.Join, Page.Safety, Page.Trophies).associateBy { it.toString() }
+        for (w in from.drop(1)) stack.add((if (w.startsWith("game:")) Page.Game(w.substring(5)) else if (w.startsWith("system:")) Page.System(w.substring(7)) else plain[w]) ?: return)
+    }
     fun reset() { stack.clear(); tab = Tab.HOME; back = false; overArt = false }
 }
 

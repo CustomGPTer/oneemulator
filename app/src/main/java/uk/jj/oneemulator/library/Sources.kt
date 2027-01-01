@@ -55,12 +55,14 @@ object Sources {
     fun onPicked(c: Context, uri: Uri): Boolean {
         val kept = runCatching { c.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }.isSuccess
         if (!kept) return false
-        add(c, SourceKind.FOLDER, uri.toString(), label(uri))
+        add(c, SourceKind.FOLDER, uri.toString(), label(c, uri) ?: Txt.s(R.string.src_phone_storage))
         return true
     }
 
     /** "ROMs", or "ROMs on the memory card" when it isn't the phone's own storage. */
-    private fun label(uri: Uri): String {
+    private fun label(c: Context, uri: Uri): String? {
+        // Only the phone's own storage names its folders by their path. Anything else is asked what it calls this one.
+        if (uri.authority != "com.android.externalstorage.documents") return folderName(c, uri)
         val id = runCatching { DocumentsContract.getTreeDocumentId(uri) }.getOrDefault("")
         val volume = id.substringBefore(':'); val folder = id.substringAfter(':', "").trimEnd('/').substringAfterLast('/')
         val phone = volume.equals("primary", true) || !id.contains(':')
@@ -72,6 +74,11 @@ object Sources {
         }
     }
 
+    /** What a picked folder is called where it comes from. */
+    fun folderName(c: Context, tree: Uri): String? = runCatching {
+        c.contentResolver.query(DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree)), arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+    }.getOrNull()?.takeIf { it.isNotBlank() }
+
     fun add(c: Context, kind: SourceKind, location: String, label: String) {
         val existing = Library.data.value.sources.firstOrNull { it.location == location }
         // A folder added before keeps the identity it had, so its games link back to their saves, favourites and history.
@@ -82,7 +89,8 @@ object Sources {
 
     fun remove(c: Context, s: Source) {
         Library.removeSource(s.id)
-        if (s.location.startsWith("content://")) runCatching { c.contentResolver.releasePersistableUriPermission(Uri.parse(s.location), Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+        // The folder may be where copies of saves go too: then it's kept.
+        if (s.location.startsWith("content://") && Backup.copies.value.folder != s.location) runCatching { c.contentResolver.releasePersistableUriPermission(Uri.parse(s.location), Intent.FLAG_GRANT_READ_URI_PERMISSION) }
         if (s.kind == SourceKind.FILES) scope.launch { filesDir(c).deleteRecursively() }
         if (s.kind == SourceKind.INCLUDED) scope.launch { File(c.filesDir, "free").deleteRecursively() }
     }
@@ -99,7 +107,7 @@ object Sources {
                 val name = displayName(app, u).replace(Regex("[/\\\\\\x00]"), "_").ifBlank { "game" }
                 Library.scan.value = ScanState(true, Txt.s(R.string.src_files), name, 0, i)
                 val tmp = File(dir, ".$name.part")
-                app.contentResolver.openInputStream(u)?.use { i2 -> tmp.outputStream().use { i2.copyTo(it, 1 shl 20) } } ?: error("can't open")
+                try { app.contentResolver.openInputStream(u)?.use { i2 -> tmp.outputStream().use { i2.copyTo(it, 1 shl 20) } } ?: error("can't open") } catch (e: Exception) { tmp.delete(); throw e }
                 val out = File(dir, name); out.delete()
                 if (tmp.renameTo(out)) names += name else tmp.delete()
             }
@@ -155,6 +163,7 @@ object Sources {
                         hold()
                         val s = Library.data.value.sources.firstOrNull { it.id == id } ?: continue
                         if (s.id in Library.offline.value) { skipped++; continue }
+                        if (s.kind == SourceKind.FOLDER) label(app, Uri.parse(s.location))?.takeIf { it != s.label }?.let { n -> Library.store.update { d -> d.copy(sources = d.sources.map { if (it.id == s.id) it.copy(label = n) else it }) } }
                         val r = Scanner.scan(app, s, Library.data.value.systemOverrides, ::hold) { Library.scan.value = it }
                         if (r == null) { skipped++; continue }
                         if (!r.complete) partial = true
