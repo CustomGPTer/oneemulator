@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Games copied into the app, which can be lent to the Torus app that plays them. -->
+<paths>
+    <files-path name="games" path="games/" />
+</paths>

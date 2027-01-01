@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">One Emulator</string>
+    <string name="opening_by">by Torus Apps</string>
+
+    <!-- Tabs and common words -->
+    <string name="tab_home">Home</string>
+    <string name="tab_games">Games</string>
+    <string name="tab_systems">Systems</string>
+    <string name="tab_settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="open">Open</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="remove">Remove</string>
+    <string name="change">Change</string>
+    <string name="clear">Clear</string>
+    <string name="add">Add</string>
+    <string name="save">Save</string>
+    <string name="search">Search</string>
+    <string name="details">Details</string>
+    <string name="play">Play</string>
+    <string name="resume">Resume</string>
+    <string name="from_start">Start from the beginning</string>
+    <string name="open_in">Open in %1$s</string>
+    <string name="favourite">Favourite</string>
+    <string name="favourite_add">Add to favourites</string>
+    <string name="unfavourite">Remove from favourites</string>
+    <string name="found">Found</string>
+    <string name="not_found">Not found</string>
+    <string name="just_now">Just now</string>
+    <string name="time_min">%1$d min</string>
+    <string name="time_hr_min">%1$d hr %2$d min</string>
+    <plurals name="games">
+        <item quantity="one">%1$d game</item>
+        <item quantity="other">%1$d games</item>
+    </plurals>
+
+    <!-- Home -->
+    <string name="row_continue">Continue</string>
+    <string name="row_favourites">Favourites</string>
+    <string name="row_added">Recently added</string>
+    <string name="see_all">All %1$d</string>
+    <string name="dice_title">Surprise me</string>
+    <string name="dice_sub">Opens any game from your library</string>
+    <string name="welcome_title">Every classic.\nOne app.</string>
+    <string name="welcome_body">Choose the folder your games are in. One Emulator finds them, names them and sets everything up.</string>
+    <string name="empty_title">No games found yet</string>
+    <string name="empty_body">There were no games in the folders you’ve added. Try another folder.</string>
+    <string name="pick_folder">Choose your games folder</string>
+    <string name="other_ways_short">Other ways</string>
+    <plurals name="systems_ready">
+        <item quantity="one">%1$d system built in</item>
+        <item quantity="other">%1$d systems built in</item>
+    </plurals>
+    <string name="forget_recent">Remove from Continue</string>
+    <string name="forget_recent_sub">Your saves are kept</string>
+
+    <!-- Games, systems and search -->
+    <string name="filter_all">All</string>
+    <string name="unsorted">Unsorted</string>
+    <string name="unsorted_help">The app couldn’t tell which system these are for. Open one and choose, and it’ll be remembered.</string>
+    <string name="unsorted_ask">Which system is this game for?</string>
+    <string name="no_games_here">Nothing here yet</string>
+    <string name="sort_by">Sort by</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_recent">Last played</string>
+    <string name="sort_added">Recently added</string>
+    <string name="sort_year">Year</string>
+    <string name="sort_played">Most played</string>
+    <string name="cover_size">Cover size</string>
+    <string name="size_large">Large</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_small">Small</string>
+    <string name="systems_sub">Pick one to see its games</string>
+    <string name="systems_more">Also ready to play</string>
+    <string name="system_empty">No games for this system yet. It plays %1$s files.</string>
+    <string name="search_hint">Name, system, year or maker</string>
+    <string name="search_empty">Type part of a name, a system or a year</string>
+    <string name="search_none">Nothing matches “%1$s”</string>
+
+    <!-- A game's page -->
+    <string name="players_to">1–%1$d players</string>
+    <string name="versions">Versions</string>
+    <string name="about_game">About this game</string>
+    <string name="fact_system">System</string>
+    <string name="fact_released">Released</string>
+    <string name="fact_publisher">Publisher</string>
+    <string name="fact_developer">Developer</string>
+    <string name="fact_played">Played for</string>
+    <string name="fact_last">Last played</string>
+    <string name="fact_discs">Discs</string>
+    <string name="fact_size">Size</string>
+    <string name="fact_engine">Engine</string>
+    <string name="fact_file">File</string>
+    <string name="fact_folder">Folder</string>
+    <string name="delete_saves">Delete this game’s saves</string>
+    <string name="delete_saves_title">Delete the saves?</string>
+    <string name="delete_saves_body">Everything saved for %1$s is deleted from this phone. This can’t be undone.</string>
+    <string name="away">Not available now</string>
+    <string name="away_long">This game’s folder can’t be reached. Put the card back in, or check the network, and try again.</string>
+
+    <!-- Systems played by another Torus app -->
+    <string name="partner_title">Get %1$s</string>
+    <string name="partner_ready">Opens in %1$s</string>
+    <string name="partner_body">%1$s games are played by %2$s, a separate free Torus app. Your games stay listed here and open there.</string>
+    <string name="partner_why">%1$s needs a much heavier engine, so its games are played by %2$s, a separate free Torus app.</string>
+    <string name="partner_get">Get %1$s</string>
+
+    <!-- Adding games -->
+    <string name="add_games">Add games</string>
+    <string name="add_sub">Your games stay where they are. Nothing in your folders is ever changed.</string>
+    <string name="way_folder">Choose a folder</string>
+    <string name="way_folder_sub">New games in it show up by themselves</string>
+    <string name="way_network">Network folder</string>
+    <string name="way_network_sub">On a computer or NAS on your Wi-Fi</string>
+    <string name="way_files">Single files</string>
+    <string name="way_files_sub">Copied into the app</string>
+    <string name="your_folders">Your folders</string>
+    <string name="look_again">Look for new games</string>
+    <string name="scanning_title">Finding your games</string>
+    <string name="scanning_count">Finding games… %1$d so far</string>
+    <string name="scan_done">Library up to date</string>
+    <string name="scan_partial">Some folders couldn’t be read, so the games already found there were kept.</string>
+    <plurals name="scan_skipped">
+        <item quantity="one">Library up to date, except %1$d folder that couldn’t be reached.</item>
+        <item quantity="other">Library up to date, except %1$d folders that couldn’t be reached.</item>
+    </plurals>
+    <string name="folder_refused">Android didn’t let the app keep that folder. Try another.</string>
+    <string name="no_picker">This phone has no file picker to open.</string>
+    <string name="files_none">None of those files is a game this app can play.</string>
+    <string name="src_phone_storage">Phone storage</string>
+    <string name="src_card">Memory card</string>
+    <string name="src_on_card">%1$s (memory card)</string>
+    <string name="src_on_host">%1$s on %2$s</string>
+    <string name="src_files">Single files</string>
+    <string name="remove_title">Remove %1$s?</string>
+    <string name="remove_body">Its games leave the library. The files and your saves are kept, and come back if you add the folder again.</string>
+    <string name="remove_files_body">The copies in the app are deleted. Your original files and your saves are kept.</string>
+    <string name="startup_files">Start-up files</string>
+    <string name="startup_files_sub">Some systems play better, or only play, with a file copied from the real machine. Keep yours in any folder you’ve added and they’re picked up by themselves.</string>
+    <string name="bios_ready">Start-up file found</string>
+    <string name="bios_none">No start-up file yet</string>
+    <string name="bios_help_better">Games play without one. A few run better with it.</string>
+    <string name="bios_help_amiga">Many games play without one. Others need the Kickstart file from a real Amiga.</string>
+    <string name="bios_help_cd">CD games need this file from the real machine. Cartridge games don’t.</string>
+    <string name="bios_help_disk">Only disk games need it. Cartridge games don’t.</string>
+    <string name="bios_help_neogeo">Neo Geo games need neogeo.zip. Other arcade games don’t.</string>
+    <string name="bios_help_needed">Games need this file from the real machine.</string>
+    <string name="law">Only play games you’re allowed to, such as ones you made, free homebrew, or copies you’re allowed to make of games you own. No commercial games or start-up files come with the app.</string>
+
+    <!-- Network folders -->
+    <string name="net_change">Change network folder</string>
+    <string name="net_help">Type the computer and the shared folder. Leave the name and password empty if it doesn’t ask for them.</string>
+    <string name="net_where">Address</string>
+    <string name="net_user">User name</string>
+    <string name="net_pass">Password</string>
+    <string name="net_optional">Optional</string>
+    <string name="net_checking">Checking…</string>
+    <string name="net_type_like">Type it like \\\\192.168.1.20\\Games</string>
+    <string name="net_no_folder">The folder %1$s isn’t on %2$s.</string>
+    <string name="net_bad_login">The name or password wasn’t accepted.</string>
+    <string name="net_no_share">There’s no shared folder with that name.</string>
+    <string name="net_not_found">The phone couldn’t find that computer. Try its IP address, like 192.168.1.20.</string>
+    <string name="net_no_answer">The computer didn’t answer. Check it’s switched on and sharing is on.</string>
+    <string name="net_old_smb">That device only uses the old SMB 1. Turn on SMB 2 or 3 in its settings.</string>
+    <string name="net_other">Couldn’t open it (%1$s).</string>
+    <string name="net_already">That folder is already in your library as %1$s.</string>
+
+    <!-- Settings -->
+    <string name="set_look">Look</string>
+    <string name="set_theme">Theme</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_black">Black</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="set_accent">Colour</string>
+    <string name="accent_one">One</string>
+    <string name="accent_arcade">Arcade</string>
+    <string name="accent_sunset">Sunset</string>
+    <string name="accent_ocean">Ocean</string>
+    <string name="accent_forest">Forest</string>
+    <string name="accent_mono">Mono</string>
+    <string name="set_language">Language</string>
+    <string name="language_phone">Same as the phone</string>
+    <string name="set_tint">Light from the cover</string>
+    <string name="set_tint_sub">Pages take their colour from the game in front</string>
+    <string name="set_calm">Fewer animations</string>
+    <string name="set_calm_sub">Simple fades instead of movement</string>
+    <string name="set_feel">Sound and touch</string>
+    <string name="set_intro">Opening screen</string>
+    <string name="set_intro_sound">Opening sound</string>
+    <string name="set_intro_sound_sub">Silent when the phone is, or when music is playing</string>
+    <string name="set_menu_sounds">Menu sounds</string>
+    <string name="set_haptics">Vibration</string>
+    <string name="set_library">Library</string>
+    <string name="set_add_sub">Folders, network folders and start-up files</string>
+    <string name="set_covers">Download covers</string>
+    <string name="set_covers_sub">Once per game. Only the game’s name is sent.</string>
+    <string name="set_clear_covers">Clear covers</string>
+    <string name="set_clear_covers_sub">Using %1$s</string>
+    <string name="clear_covers_body">The pictures are deleted from this phone. With Download covers on, they come back the next time your folders are checked.</string>
+    <string name="set_region">Version to show first</string>
+    <string name="region_europe">UK and Europe</string>
+    <string name="region_usa">USA</string>
+    <string name="region_japan">Japan</string>
+    <string name="region_all">Show every version separately</string>
+    <string name="place_europe">Europe</string>
+    <string name="place_america">North America</string>
+    <string name="set_partners">PlayStation 2, Wii and 3DS</string>
+    <string name="set_partners_sub">List games that open in another Torus app</string>
+    <string name="set_about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="developed_by" translatable="false">Developed by Jonathan Jackson</string>
+    <string name="check_update">Check for an update</string>
+    <string name="checking">Checking…</string>
+    <string name="update_failed">Couldn’t check. Try again when you’re online.</string>
+    <string name="update_none">You have the newest version</string>
+    <string name="update_new">Version %1$s is ready</string>
+    <string name="update_get">Tap to get it from torusapps.com</string>
+    <string name="more_apps">More apps</string>
+    <string name="website">Website</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_sub">No adverts, no tracking, no account</string>
+    <string name="contact">Contact</string>
+    <string name="licences">Licences</string>
+    <string name="licences_sub">The open source engines and data inside</string>
+    <string name="trademarks">Names of games and machines belong to their owners and are only used to describe them. One Emulator isn’t connected with any of them.</string>
+
+    <!-- The machines -->
+    <string name="sys_nes">The 8-bit grey box that brought home gaming back to life.</string>
+    <string name="sys_snes">Sixteen bits, spinning worlds and some of the finest games ever made.</string>
+    <string name="sys_n64">The leap into three dimensions, with four friends on one sofa.</string>
+    <string name="sys_gb">Four shades of green that went everywhere in a coat pocket.</string>
+    <string name="sys_gbc">The pocket screen finally turned to colour.</string>
+    <string name="sys_gba">A 16-bit console that fitted in your hand.</string>
+    <string name="sys_nds">Two screens, one of them to touch.</string>
+    <string name="sys_sg">Where Sega’s home consoles began.</string>
+    <string name="sys_sms">Bold 8-bit colour, and hugely loved in Europe and Brazil.</string>
+    <string name="sys_gg">A full-colour handheld with a serious appetite for batteries.</string>
+    <string name="sys_md">Arcade speed at home, and a sound chip all of its own.</string>
+    <string name="sys_mcd">The Mega Drive with discs: real music and film.</string>
+    <string name="sys_32x">A rare, powerful mushroom for the top of a Mega Drive.</string>
+    <string name="sys_dc">Sega’s last console, and years ahead of its time.</string>
+    <string name="sys_ps1">Discs, polygons and the soundtrack to the late nineties.</string>
+    <string name="sys_psp">Console games on a wide, bright screen in your hands.</string>
+    <string name="sys_pce">A tiny Japanese console with a big love of shooters.</string>
+    <string name="sys_ngp">A clicky stick, long battery life and brilliant fighters.</string>
+    <string name="sys_ws">A light Japanese handheld that plays both ways up.</string>
+    <string name="sys_arcade">The coin-operated originals, no coins needed.</string>
+    <string name="sys_a26">One stick, one button, and the start of it all.</string>
+    <string name="sys_a78">The 2600’s stronger successor.</string>
+    <string name="sys_lynx">The first handheld with a colour screen.</string>
+    <string name="sys_c64">The best-selling home computer, with a famous sound chip.</string>
+    <string name="sys_amiga">The home computer that played like an arcade.</string>
+    <string name="sys_zx">Rubber keys, loading screeches and British bedroom coding.</string>
+    <string name="sys_ps2">The best-selling console of them all.</string>
+    <string name="sys_wii">Games you play by moving.</string>
+    <string name="sys_3ds">Three dimensions with no glasses.</string>
+
+    <!-- Opening a game -->
+    <string name="loading_psp">Getting the PSP ready (first time only)</string>
+    <string name="loading_copy">Copying %1$s</string>
+    <string name="failed_title">%1$s didn’t start</string>
+    <string name="back_to_library">Back to the library</string>
+    <string name="err_open">The game couldn’t be opened.</string>
+    <string name="err_gone">The game’s file isn’t there any more. It may have been moved or deleted, or its folder may be out of reach.</string>
+    <string name="err_zip">The game isn’t inside its zipped file any more. Look for new games in Add games, then try again.</string>
+    <string name="err_copy">%1$s couldn’t be copied in full. Check the phone’s free space and try again.</string>
+    <string name="err_room">There isn’t enough free space on the phone to get this game ready.</string>
+    <string name="err_firmware">%1$s needs the start-up file %2$s from the real machine. Put it in one of your game folders and it’s picked up by itself.</string>
+    <string name="err_engine">The %1$s part of the app couldn’t start on this phone.</string>
+    <string name="err_game">This isn’t a game %1$s can play, or its file is damaged.</string>
+    <string name="err_parts">This arcade game is missing some of its parts: %1$s. They’re usually in another zipped file with the same set, which goes in the same folder.</string>
+    <string name="err_stopped">The game stopped by itself. Your last saves are kept.</string>
+    <string name="game_crashed">%1$s closed by itself. Your last saves are kept.</string>
+    <string name="ask_resume_title">Carry on with %1$s?</string>
+    <string name="ask_resume_body">You left this game part way through.</string>
+
+    <!-- The pause menu -->
+    <string name="carry_on">Carry on playing</string>
+    <string name="this_time">%1$s this time</string>
+    <string name="menu_game">Game</string>
+    <string name="menu_picture">Picture</string>
+    <string name="menu_controls">Controls</string>
+    <string name="moments">Saved moments</string>
+    <string name="save_now">Save now</string>
+    <string name="moment_load">Play from here</string>
+    <string name="moment_options">Options</string>
+    <string name="moment_replace">Replace</string>
+    <string name="moment_replace_sub">Save where you are now over this one</string>
+    <string name="moment_saved">Saved</string>
+    <string name="moment_not_saved">That couldn’t be saved. Check the phone’s free space. Anything saved there before is kept.</string>
+    <string name="moment_loading">Loading your save…</string>
+    <string name="moment_loaded">Playing from your save</string>
+    <string name="moment_unread">That save couldn’t be read, so the game started from the beginning. The save is left as it was.</string>
+    <string name="moment_refused">That save didn’t load, so the game started from the beginning. The save is kept.</string>
+    <string name="moment_refused_in_game">That save didn’t load. Your game carries on as it was.</string>
+    <string name="moment_no_answer">The game didn’t answer in time, so nothing was loaded.</string>
+    <string name="moment_late">The game took too long to start, so your save wasn’t loaded. The save is kept: try it again from the menu.</string>
+    <string name="undo">Undo</string>
+    <string name="undo_load">Go back to before that save</string>
+    <string name="undone">Back where you were</string>
+    <string name="full_title">All nine are used</string>
+    <string name="full_body">Replace the oldest one? It’s from: %1$s</string>
+    <string name="replace">Replace</string>
+    <string name="speed">Speed</string>
+    <string name="disc">Disc</string>
+    <string name="disc_note">Change it when the game asks for another disc.</string>
+    <string name="disc_in">Disc %1$d is in</string>
+    <string name="disc_failed">That disc couldn’t be put in. Disc %1$d is still in.</string>
+    <string name="start_over">Start over</string>
+    <string name="start_over_title">Start the game over?</string>
+    <string name="start_over_body">It goes back to the title screen, as if you’d pressed reset. Saved moments are kept.</string>
+    <string name="leave">Leave</string>
+    <string name="leave_note">Your place is saved when you leave, so you can carry on from here.</string>
+    <string name="leave_note_off">Saves made in the game are kept. This moment isn’t, because games are set to start fresh.</string>
+    <string name="leave_note_blocked">Saves made in the game are kept. Your earlier place couldn’t be read, so it’s left as it was.</string>
+    <string name="leave_problem">Not everything is saved</string>
+    <string name="leave_no_place">Your place couldn’t be saved. Check the phone’s free space.</string>
+    <string name="leave_no_sram">The save made in the game couldn’t be written. Check the phone’s free space.</string>
+    <string name="leave_anyway">Leave anyway</string>
+    <string name="back_to_game">Back to the game</string>
+    <string name="try_again">Try again</string>
+    <string name="saving">Saving…</string>
+    <string name="resumed">Carrying on where you left off</string>
+    <string name="resumed_earlier">Your last place didn’t load, so you’re carrying on from a little earlier</string>
+    <string name="resume_refused">Your saved place didn’t load, so the game started from the beginning. It’s kept, not deleted.</string>
+    <string name="recover_none">The game had to start again.</string>
+    <string name="sram_unread">The game’s own save couldn’t be read just now, so it won’t be written over. Try again later.</string>
+    <string name="sram_bad">The game’s own save is damaged. It’s been kept to one side and the game started without it.</string>
+    <string name="sram_failing">The game’s own save couldn’t be written. Check the phone’s free space. It will keep trying.</string>
+    <string name="player_joined">Player %1$d joined</string>
+    <string name="players_full">Every player is taken. Disconnect a controller to free one.</string>
+    <string name="players_full_tap">Both players are taken. For players 3 and 4, turn on the multitap in the menu, under Controls.</string>
+    <string name="from_next_time">Used the next time you start this game</string>
+    <string name="auto">Auto</string>
+
+    <!-- Picture -->
+    <string name="pic_style">Style</string>
+    <string name="look_sharp">Sharp</string>
+    <string name="look_smooth">Smooth</string>
+    <string name="look_tv">Old TV</string>
+    <string name="look_lcd">Handheld</string>
+    <string name="look_round">Rounded</string>
+    <string name="pic_size">Size</string>
+    <string name="fit_fit">Best fit</string>
+    <string name="fit_whole">Exact</string>
+    <string name="fit_fill">Fill</string>
+    <string name="fit_fit_note">As large as it goes in its own shape.</string>
+    <string name="fit_whole_note">Every dot exactly the same size. A little smaller, and perfectly even.</string>
+    <string name="fit_fill_note">Stretched over the whole space.</string>
+    <string name="pic_screens">The two screens</string>
+    <string name="pic_screens_note_up">For when the phone is upright. Sideways has its own choice.</string>
+    <string name="pic_screens_note_side">For when the phone is sideways. Upright has its own choice.</string>
+    <string name="twin_both">Same size</string>
+    <string name="twin_big_top">Big top</string>
+    <string name="twin_big_bottom">Big lower</string>
+    <string name="twin_top">Top only</string>
+    <string name="twin_bottom">Lower only</string>
+    <string name="pic_quality">Sharpness</string>
+    <string name="pic_quality_auto">The app picks what this phone can keep up with. Now: %1$s</string>
+    <string name="pic_quality_note">Higher looks sharper and works the phone harder.</string>
+    <string name="pic_own">Only for this game</string>
+    <string name="pic_own_sub">Keep this style and size for this game alone</string>
+    <string name="pic_glow">Glow round the picture</string>
+    <string name="pic_corners">Rounded corners</string>
+
+    <!-- Controls -->
+    <string name="turn">Turning the phone</string>
+    <string name="turn_auto">Either way</string>
+    <string name="turn_upright">Upright</string>
+    <string name="turn_sideways">Sideways</string>
+    <string name="pad">Touch pad</string>
+    <string name="pad_strength">How solid it looks</string>
+    <string name="pad_size">Size</string>
+    <string name="pad_feel">Feel each press</string>
+    <string name="multitap">Multitap</string>
+    <string name="multitap_sub">Lets players 3 and 4 join, in games made for it</string>
+    <string name="playing">Playing</string>
+    <string name="volume">Game volume</string>
+    <string name="quick_buttons">Quicker buttons</string>
+    <string name="quick_buttons_sub">Older games answer a moment sooner. Uses a little more battery.</string>
+    <string name="ch_colours">Screen colours</string>
+    <string name="col_grey">Grey</string>
+    <string name="col_green">Green</string>
+    <string name="col_pocket">Pocket</string>
+    <string name="col_light">Light</string>
+    <string name="ch_port">Joystick socket</string>
+    <string name="ch_port_note">If the joystick does nothing, try the other socket.</string>
+    <string name="port_1">Socket 1</string>
+    <string name="port_2">Socket 2</string>
+    <string name="ch_model">Model</string>
+    <string name="zx_128" translatable="false">128K</string>
+    <string name="zx_48" translatable="false">48K</string>
+    <string name="zx_3" translatable="false">+3</string>
+    <string name="am_500" translatable="false">A500</string>
+    <string name="am_600" translatable="false">A600</string>
+    <string name="am_1200" translatable="false">A1200</string>
+    <string name="ch_stick">Joystick</string>
+    <string name="stick_kempston" translatable="false">Kempston</string>
+    <string name="stick_sinclair" translatable="false">Sinclair</string>
+    <string name="stick_cursor" translatable="false">Cursor</string>
+    <string name="ch_pak">In the controller</string>
+    <string name="ch_pak_note">Some games save on the memory pak; others shake with the rumble pak.</string>
+    <string name="pak_memory">Memory pak</string>
+    <string name="pak_rumble">Rumble pak</string>
+    <string name="ch_hold">Held</string>
+    <string name="hold_flat">Sideways</string>
+    <string name="hold_up">Upright</string>
+    <string name="ch_pad">Controller</string>
+    <string name="ch_pad_note">A few early games only answer to the original pad without sticks.</string>
+    <string name="pad_dualshock">With sticks</string>
+    <string name="pad_digital">Original</string>
+
+    <!-- Settings: playing -->
+    <string name="set_playing">Playing</string>
+    <string name="set_resume">Games left part way</string>
+    <string name="resume_auto">Carry on</string>
+    <string name="resume_ask">Ask me</string>
+    <string name="resume_fresh">Start fresh</string>
+    <string name="resume_auto_sub">Play picks up exactly where you left off.</string>
+    <string name="resume_ask_sub">Play asks whether to carry on or start from the beginning.</string>
+    <string name="resume_fresh_sub">Play always starts from the beginning.</string>
+    <string name="set_rewind">Rewind</string>
+    <string name="set_rewind_sub">Hold the button to take back a mistake. For most systems up to the PlayStation.</string>
+
+    <!-- Touch pad styles and moving the buttons -->
+    <string name="pad_glass">Clear glass</string>
+    <string name="pad_real">Real buttons</string>
+    <string name="edit_open">Move and resize the buttons</string>
+    <string name="edit_open_sub">Put each one where your thumbs want it</string>
+    <string name="edit_title">Move the buttons</string>
+    <string name="edit_help">Drag to move, pinch to resize. Tap one for more.</string>
+    <string name="edit_size">Size</string>
+    <string name="edit_hide">Hide</string>
+    <string name="edit_rapid">Rapid fire</string>
+    <string name="edit_back">Put back</string>
+    <string name="reset">Reset</string>
+    <string name="done">Done</string>
+    <string name="this_game">This game only</string>
+
+    <!-- Tilt and rumble -->
+    <string name="tilt">Tilt to play</string>
+    <string name="tilt_off">Off</string>
+    <string name="tilt_steer">Steer</string>
+    <string name="tilt_lean">All ways</string>
+    <string name="tilt_off_note">For this game. Good for racing and flying.</string>
+    <string name="tilt_steer_note">Lean the phone left and right like a steering wheel. For this game only.</string>
+    <string name="tilt_lean_note">Lean left, right, forwards and back. How you’re holding the phone when you carry on counts as level.</string>
+    <string name="tilt_reach">How far to lean</string>
+    <string name="rumble">Rumble</string>
+
+    <!-- Television -->
+    <string name="tv_on">Playing on %1$s</string>
+    <string name="tv_use">Play on a TV when plugged in</string>
+    <string name="tv_use_sub">The phone becomes the controller. Works with phones that send a picture through USB-C, or by casting your screen.</string>
+    <string name="tv_lower_phone">Lower screen here</string>
+    <string name="tv_lower_tv">Both on the TV</string>
+
+    <!-- Controllers -->
+    <string name="controllers">Controllers</string>
+    <string name="controllers_sub">Connect one, and choose what its buttons do</string>
+    <string name="controllers_none">No controller connected</string>
+    <string name="controllers_help">Pair one in the phone’s Bluetooth settings, plug one in, or clip the phone into one. The touch pad gets out of the way by itself.</string>
+    <string name="controllers_open_bt">Bluetooth settings</string>
+    <string name="controller_menu">Press Select and Start together for the menu</string>
+    <string name="controller_gone">Controller disconnected</string>
+    <string name="controller_swap">Swap A with B, and X with Y</string>
+    <string name="controller_swap_sub">For controllers with A on the right</string>
+    <string name="controller_jobs">What each button does</string>
+    <string name="controller_jobs_help">Press a button to see it light up. Tap a line to choose a different button for it.</string>
+    <string name="controller_press">Press the button for this…</string>
+    <string name="controller_none">None</string>
+    <string name="controller_reset">Put the buttons back</string>
+    <string name="job_bottom">Lower button</string>
+    <string name="job_right">Right button</string>
+    <string name="job_left">Left button</string>
+    <string name="job_top">Upper button</string>
+    <string name="job_up">Up</string>
+    <string name="job_down">Down</string>
+    <string name="job_left_way">Left</string>
+    <string name="job_right_way">Right</string>
+    <string name="job_l" translatable="false">L1</string>
+    <string name="job_r" translatable="false">R1</string>
+    <string name="job_l2" translatable="false">L2</string>
+    <string name="job_r2" translatable="false">R2</string>
+    <string name="job_l3">Left stick press</string>
+    <string name="job_r3">Right stick press</string>
+    <string name="job_start" translatable="false">Start</string>
+    <string name="job_select" translatable="false">Select</string>
+    <string name="job_menu">Pause menu</string>
+    <string name="job_rewind">Rewind</string>
+    <string name="job_fast">Fast-forward</string>
+    <string name="triggers_note">In games that don’t use L2 and R2 they rewind and fast-forward. In games that do, pressing the right stick fast-forwards.</string>
+    <string name="ok">OK</string>
+
+    <!-- Cheats -->
+    <string name="cheats">Cheats</string>
+    <string name="cheats_sub">Pick from the list, or type your own</string>
+    <plurals name="cheats_on"><item quantity="one">%1$d on</item><item quantity="other">%1$d on</item></plurals>
+    <string name="cheats_note">Save a moment first: a cheat meant for another version can upset a game.</string>
+    <string name="cheats_note_trophies">Save a moment first: a cheat meant for another version can upset a game. Achievements can’t be won while a cheat is on.</string>
+    <string name="cheats_note_zx">Wait until the game has loaded, then switch on what you want. Save a moment first: a cheat meant for another version can upset a game.</string>
+    <string name="cheats_all_off">All off</string>
+    <string name="cheats_mine">Yours</string>
+    <string name="cheats_ready">For this game</string>
+    <string name="cheats_none">There are none in the list for this game. You can still type your own.</string>
+    <string name="cheats_versions">Cheats are made for one version of a game. The ones that match yours are first.</string>
+    <string name="cheats_other">These were made for “%1$s”, so they may not work here.</string>
+    <string name="cheats_find">Find a cheat</string>
+    <string name="cheats_nds">Off. What they’ve already done stays until the game is started again.</string>
+    <string name="cheats_are_on">Cheats are on</string>
+    <string name="cheat_type">Type a cheat</string>
+    <string name="cheat_help">%1$s codes work here. Put each line of a longer code on a line of its own.</string>
+    <string name="cheat_help_place">Type the place in memory and the value to keep there, like %1$s.</string>
+    <string name="cheat_name">What it does</string>
+    <string name="cheat_name_like">Extra lives</string>
+    <string name="cheat_code">Code</string>
+    <string name="cheat_wrong">That doesn’t look like a code for this machine. One looks like %1$s</string>
+    <string name="cheat_plain">Cheat %1$d</string>
+    <string name="cheat_delete">Delete this cheat?</string>
+
+    <!-- The last 30 seconds -->
+    <string name="clip_save">Save the last 30 seconds</string>
+    <string name="clip_dropped">The last 30 seconds aren’t being kept: this game needs all the phone’s power.</string>
+    <string name="clip_broke">The last 30 seconds aren’t being kept: the phone’s video recorder isn’t free.</string>
+    <string name="clip_saving">Saving the video…</string>
+    <string name="clip_saved">Saved with your videos</string>
+    <string name="clip_failed">The video couldn’t be saved</string>
+    <string name="clip_share">Share it</string>
+    <string name="set_clips">Keep the last 30 seconds</string>
+    <string name="set_clips_sub">So you can save what just happened as a video. Turn it off to save battery.</string>
+
+    <!-- Two phones -->
+    <string name="set_together">Together</string>
+    <string name="party">Play with another phone</string>
+    <string name="party_sub">Over Wi-Fi or a hotspot</string>
+    <string name="party_open">Open: code %1$s</string>
+    <string name="party_about">The game stays on this phone. The other one shows it too and becomes player 2, and doesn’t need the game.</string>
+    <string name="party_let">Let another phone in</string>
+    <string name="party_let_sub">Until you leave the game or turn this off</string>
+    <string name="party_code">Code</string>
+    <string name="party_how">On the other phone, open One Emulator, then Settings, Join a game, and pick “%1$s”.</string>
+    <string name="party_address">If it isn’t in the list there, type this address: %1$s</string>
+    <string name="party_no_network">This phone isn’t on Wi-Fi. Join a network, or turn on its hotspot and connect the other phone to it.</string>
+    <string name="party_here">Playing</string>
+    <string name="party_you">This phone</string>
+    <string name="party_waiting">Waiting for someone to join…</string>
+    <string name="party_one_player">This game takes one player, so there’s no place for another phone.</string>
+    <string name="party_came">%1$s joined</string>
+    <string name="party_left">%1$s left</string>
+    <string name="party_cant">This phone wouldn’t let the app open a connection.</string>
+    <string name="join">Join a game</string>
+    <string name="join_sub">Play a game that’s on another phone</string>
+    <string name="join_about">Be player 2 in a game on another phone nearby. You don’t need the game yourself.</string>
+    <string name="join_looking">Looking for phones nearby…</string>
+    <string name="join_type">Type its address instead</string>
+    <string name="join_steps">On the other phone, start a two-player game, open the pause menu, choose Play with another phone and turn it on. Both phones have to be on the same Wi-Fi, or one on the other’s hotspot.</string>
+    <string name="join_code_help">Type the four numbers the other phone is showing.</string>
+    <string name="join_by_address">Join by address</string>
+    <string name="join_address_help">The other phone shows its address under the code. Type both here.</string>
+    <string name="join_address">Address</string>
+    <string name="join_code">Code</string>
+    <string name="join_go">Join</string>
+    <string name="join_asking">Joining…</string>
+    <string name="join_joining">Joining %1$s…</string>
+    <string name="join_code_wrong">That isn’t the code %1$s is showing.</string>
+    <string name="join_full">There’s no free place in the game on %1$s.</string>
+    <string name="join_version">%1$s has a different version of One Emulator. Update both and try again.</string>
+    <string name="join_gone">%1$s couldn’t be reached. Check that both phones are on the same Wi-Fi.</string>
+    <string name="join_ended">The game has ended</string>
+    <string name="join_not">Couldn’t join</string>
+    <string name="join_over">%1$s has left the game.</string>
+    <string name="join_lost">The connection to %1$s was lost.</string>
+    <string name="join_paused">Paused on %1$s</string>
+    <string name="join_note">This game is on %1$s. It carries on there while you’re here.</string>
+
+    <!-- Achievements -->
+    <string name="trophies">Achievements</string>
+    <string name="trophies_sub">Win them with a free RetroAchievements account</string>
+    <string name="trophies_wait">Looking for this game…</string>
+    <string name="trophies_none">RetroAchievements doesn’t have any for this version of the game.</string>
+    <string name="trophies_none_short">None for this version of the game</string>
+    <string name="trophies_signin">Your sign-in has run out. Sign in again in Settings, Achievements.</string>
+    <string name="trophies_failed">RetroAchievements couldn’t be reached. It’s tried again next time you start the game.</string>
+    <string name="trophies_trouble">Not working just now</string>
+    <string name="trophies_count">%1$d of %2$d won</string>
+    <string name="trophies_points">%1$d of %2$d points</string>
+    <string name="trophies_ready">Achievements: %1$d of %2$d won</string>
+    <string name="trophies_won">Achievement won</string>
+    <string name="trophies_all">Every achievement won!</string>
+    <string name="trophies_held">On hold while a cheat is on.</string>
+    <string name="trophies_unsure">Not available with this engine</string>
+    <string name="account_about">RetroAchievements adds things to win to thousands of old games. It’s a separate, free website.</string>
+    <string name="account_in">Signed in as %1$s</string>
+    <string name="account_ready">Signed in. Start a game and its achievements are ready.</string>
+    <string name="account_profile">Your page on their website</string>
+    <string name="account_out">Sign out</string>
+    <string name="account_out_sub">What you’ve won stays on their website</string>
+    <string name="account_in_title">Sign in</string>
+    <string name="account_user">User name</string>
+    <string name="account_pass">Password</string>
+    <string name="account_go">Sign in</string>
+    <string name="account_going">Signing in…</string>
+    <string name="account_wrong">They didn’t accept that user name and password.</string>
+    <string name="account_offline">Their website couldn’t be reached. Try again in a while.</string>
+    <string name="account_join">Make a free account</string>
+    <string name="account_note">Nothing is sent to them until you sign in. While you’re signed in they’re told which game you’re playing and what you win. Your password goes to them once and isn’t kept on the phone. Achievements count in their casual mode, because this app has saved moments and rewind.</string>
+
+    <!-- Backups and the lock -->
+    <string name="set_safety">Safe keeping</string>
+    <string name="safety">Backups and app lock</string>
+    <string name="safety_sub">Copies of your saves, and a PIN if you want one</string>
+    <string name="safety_about">Your saves live in this app, so removing it removes them. Keep a copy somewhere else.</string>
+    <string name="copies">Automatic copies</string>
+    <string name="copies_title">Copy saves after each game</string>
+    <string name="copies_off">Off. Choose a folder and each game’s saves are copied there after you play.</string>
+    <string name="copies_on">To “%1$s”. Last copy: %2$s</string>
+    <string name="copies_ready">To “%1$s”, after you next play</string>
+    <string name="copies_now">Copying…</string>
+    <string name="copies_failed">Some saves couldn’t be copied to “%1$s”. Check it’s still there and has room, or choose another.</string>
+    <string name="copies_choose">Choose a folder</string>
+    <string name="copies_change">Change folder</string>
+    <string name="copies_stop">Stop</string>
+    <string name="backup">Backup file</string>
+    <string name="backup_make">Make a backup</string>
+    <string name="backup_make_sub">Every save, your settings and favourites in one file</string>
+    <string name="backup_making">Making the backup…</string>
+    <plurals name="backup_made"><item quantity="one">Backup made, with %1$d game’s saves</item><item quantity="other">Backup made, with the saves of %1$d games</item></plurals>
+    <string name="backup_failed">The backup couldn’t be written there. Try another folder.</string>
+    <string name="backup_open">Put a backup back</string>
+    <string name="backup_open_sub">A backup file, or one game’s automatic copy</string>
+    <string name="backup_opening">Putting it back…</string>
+    <string name="backup_open_title">Put this backup back?</string>
+    <string name="backup_open_body">Every game in it goes back to how it was when the backup was made. Other games aren’t touched.</string>
+    <string name="backup_open_yes">Put it back</string>
+    <plurals name="backup_back"><item quantity="one">%1$d game’s saves are back</item><item quantity="other">The saves of %1$d games are back</item></plurals>
+    <string name="backup_not">That isn’t a One Emulator backup.</string>
+    <string name="backup_unread">That file couldn’t be read.</string>
+    <string name="backup_note">Games, passwords, the PIN and your achievements sign-in are never in a backup. On a new phone, add the same folders after putting a backup back and each game finds its saves.</string>
+    <string name="lock">App lock</string>
+    <string name="lock_on">Ask for a PIN</string>
+    <string name="lock_on_sub">One Emulator is locked when you open it</string>
+    <string name="lock_off_sub">Off. Anyone holding the phone can open the app.</string>
+    <string name="lock_finger">Fingerprint or face</string>
+    <string name="lock_finger_sub">Use the phone’s own check instead of the PIN</string>
+    <string name="lock_when">Lock after leaving the app for</string>
+    <string name="lock_now">No time</string>
+    <string name="lock_change">Change the PIN</string>
+    <string name="lock_note">While the lock is on, the home screen widget shows no games and the app’s picture is hidden in the list of recent apps.</string>
+    <string name="lock_note_old">While the lock is on, the home screen widget shows no games.</string>
+    <string name="lock_off_title">Turn the lock off?</string>
+    <string name="lock_off_body">The PIN is forgotten.</string>
+    <string name="lock_off_yes">Turn off</string>
+    <string name="lock_title">One Emulator is locked</string>
+    <string name="lock_open">Open One Emulator</string>
+    <string name="lock_use_pin">Use the PIN</string>
+    <string name="lock_wrong">That isn’t the PIN</string>
+    <string name="lock_wait">Too many tries. Wait %1$d seconds.</string>
+    <string name="lock_forgot">Forgotten it? The only way back in is to remove the app and install it again. Automatic copies and backup files can then be put back.</string>
+    <string name="lock_typed">%1$d numbers typed</string>
+    <string name="lock_rub">Delete the last number</string>
+    <string name="lock_choose">Choose a PIN</string>
+    <string name="lock_again">Type it again</string>
+    <string name="lock_differ">They weren’t the same. Start again.</string>
+    <string name="lock_length">4 to 8 numbers</string>
+    <string name="lock_warn">There’s no way to find out a forgotten PIN. You’d have to remove the app, and any saves that aren’t copied elsewhere would go with it.</string>
+    <string name="lock_done">The lock is on</string>
+
+    <!-- The home screen widget -->
+    <string name="widget_name">Continue playing</string>
+    <string name="widget_about">Straight back into your last games</string>
+    <string name="widget_continue">Continue · %1$s</string>
+    <string name="widget_play">Play %1$s</string>
+    <string name="widget_empty">Play a game and it shows here</string>
+    <string name="widget_locked">Locked</string>
+
+    <string name="free_games">Free games</string>
+    <string name="free_games_sub">Three to try, ready to play</string>
+    <string name="free_games_try">Try the free games</string>
+    <string name="remove_free_body">They leave the library. You can add them again here at any time, and their saves are kept.</string>
+
+    <string name="partner_network">“%1$s” is on your network. Copy it to this phone to play it in %2$s.</string>
+    <string name="partner_pick">Pick %1$s in %2$s to play it</string>
+
+    <!-- Kinds of game, as the catalogue names them, and the one place without a country -->
+    <string name="genre_platform">Platform</string>
+    <string name="genre_sports">Sports</string>
+    <string name="genre_action">Action</string>
+    <string name="genre_rpg">Role-playing (RPG)</string>
+    <string name="genre_adventure">Adventure</string>
+    <string name="genre_racing">Racing</string>
+    <string name="genre_strategy">Strategy</string>
+    <string name="genre_puzzle">Puzzle</string>
+    <string name="genre_shooter">Shooter</string>
+    <string name="genre_shmup">Shoot’em Up</string>
+    <string name="genre_board">Board</string>
+    <string name="genre_fighting">Fighting</string>
+    <string name="genre_simulation">Simulation</string>
+    <string name="genre_brawler">Beat’em Up</string>
+    <string name="genre_compilation">Compilation</string>
+    <string name="genre_gambling">Gambling</string>
+    <string name="genre_misc">Miscellaneous</string>
+    <string name="genre_educational">Educational</string>
+    <string name="genre_pinball">Pinball</string>
+    <string name="genre_card">Card</string>
+    <string name="genre_hunting">Hunting and Fishing</string>
+    <string name="genre_animals">Sports with Animals</string>
+    <string name="genre_various">Various</string>
+    <string name="genre_quiz">Quiz</string>
+    <string name="genre_casual">Casual Game</string>
+    <string name="genre_dance">Music / Dancing</string>
+    <string name="genre_music">Music</string>
+    <string name="genre_lightgun">Lightgun Shooter</string>
+    <string name="genre_thinking">Thinking</string>
+    <string name="genre_arpg">Action role-playing</string>
+    <string name="genre_adult">Adult</string>
+    <string name="place_world">World</string>
+</resources>

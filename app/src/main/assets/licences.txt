@@ -1,0 +1,51 @@
+One Emulator is free software under the GNU General Public License, version 3 or later. Its source code is at github.com/CustomGPTer/oneemulator.
+
+ENGINES
+FCEUmm (NES): GPL v2 or later
+Snes9x (Super NES): Snes9x licence, not for commercial use
+Mupen64Plus-Next with GLideN64 (Nintendo 64): GPL v2
+mGBA (Game Boy, Game Boy Color, Game Boy Advance): MPL 2.0
+melonDS DS (Nintendo DS): GPL v3 or later
+Genesis Plus GX (Mega Drive, Mega-CD, Master System, Game Gear, SG-1000): own licence, not for commercial use
+PicoDrive (32X): own licence, not for commercial use
+Flycast (Dreamcast): GPL v2
+PCSX ReARMed (PlayStation): GPL v2
+PPSSPP (PSP): GPL v2 or later
+Beetle PCE Fast (PC Engine): GPL v2
+Beetle NeoPop (Neo Geo Pocket): GPL v2
+Beetle Cygne (WonderSwan): GPL v2
+FinalBurn Neo (arcade): own licence, not for commercial use
+Stella (Atari 2600): GPL v2
+ProSystem (Atari 7800): GPL v2
+Handy (Atari Lynx): zlib licence
+VICE (Commodore 64): GPL v2
+PUAE (Amiga): GPL v2
+Fuse (ZX Spectrum): GPL v3
+
+Because some engines may not be used commercially, One Emulator is free, with nothing to buy.
+
+READING DISCS
+libchdr: BSD 3-clause
+LZMA SDK decoder: public domain
+Zstandard decoder: BSD
+dr_flac: public domain
+
+DATA
+Game catalogue and cheat lists from libretro-database: CC BY-SA 4.0. The cheat lists have been packed smaller and their wording is as their authors wrote it.
+Cover pictures come from the libretro thumbnail library when Download covers is on.
+
+ACHIEVEMENTS
+rcheevos by RetroAchievements: MIT licence. One Emulator isn't made or checked by RetroAchievements.
+
+FREE GAMES
+Miniplanets by Javier Degirolmo: zlib licence
+Geometrix by Antonio Niño Díaz: GPL v3 or later
+Jet Paco by The Mojon Twins: LGPL v3
+The source of the last two is in the free-games folder of One Emulator's own source code.
+
+LIBRARIES
+Outfit typeface: SIL Open Font License 1.1
+Onest typeface (Russian letters): SIL Open Font License 1.1
+Android Jetpack, Kotlin, Coil, SMBJ, Apache Commons Compress: Apache License 2.0
+Bouncy Castle: MIT-style licence
+XZ for Java: 0BSD

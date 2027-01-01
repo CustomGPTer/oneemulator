@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.OneEmulator" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ink0</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:windowSplashScreenBackground">@color/ink0</item>
+        <!-- The opening starts from plain dark, so the system's own icon screen shows nothing. -->
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/blank</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/ink0</item>
+    </style>
+</resources>

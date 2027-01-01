@@ -1,0 +1,10 @@
+build/
+.gradle/
+.kotlin/
+local.properties
+keys/
+*.jks
+*.pem
+app/.cxx/
+engines-src/
+robolectric-deps/

@@ -1,0 +1,14 @@
+<resources>
+    <color name="ink0">#05060D</color>
+    <style name="Theme.OneEmulator" parent="android:Theme.Material.NoActionBar">
+        <!-- Dark whatever the theme: the opening comes first, so there's never a white flash before it. -->
+        <item name="android:windowBackground">@color/ink0</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <style name="Theme.OneEmulator.Game">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

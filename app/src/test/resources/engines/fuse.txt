@@ -1,0 +1,41 @@
+fuse_auto_load = enabled|disabled
+fuse_auto_machine = disabled|enabled
+fuse_auto_size_savestate = enabled|disabled
+fuse_ay_stereo_separation = none|acb|abc
+fuse_display_emulation_speed = disabled|enabled
+fuse_display_joystick_type = disabled|enabled
+fuse_emulation_speed = 100|150|200|300|50
+fuse_fast_load = enabled|disabled
+fuse_fuller_box = disabled|enabled
+fuse_issue2 = disabled|enabled
+fuse_joypad_a = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_b = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_down = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_l = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_l2 = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_l3 = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_left = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_r = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_r2 = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_r3 = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_right = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_start = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_up = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_x = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_joypad_y = <none>|0|1|2|3|4|5|6|7|8|9|a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z|Enter|Caps|Symbol|Space
+fuse_key_hold_time = 500|1000|100|300
+fuse_key_ovrlay_transp = enabled|disabled
+fuse_load_sound = enabled|disabled
+fuse_machine = Spectrum 48K|Spectrum 48K (NTSC)|Spectrum 128K|Spectrum +2|Spectrum +2A|Spectrum +3|Spectrum +3e|Spectrum SE|Timex TC2048|Timex TC2068|Timex TS2068|Spectrum 16K|Pentagon 128K|Pentagon 512K|Pentagon 1024|Scorpion 256K
+fuse_melodik = disabled|enabled
+fuse_mouse_swap_buttons = disabled|enabled
+fuse_palette = Fuse Standard|ZX Standard|B&W TV|Green Monochrome|Ambar Monochrome|C64|CGA 4 colours|CGA 8 colours|CGA 16 colours|Inverted colours
+fuse_size_border = full|medium|small|minimum|none
+fuse_speaker_type = tv speaker|beeper|unfiltered
+fuse_turbosound = disabled|enabled
+fuse_uspeech = disabled|enabled
+fuse_volume_ay = 100|90|80|70|60|50|40|30|20|10|0
+fuse_volume_beeper = 100|90|80|70|60|50|40|30|20|10|0
+port 0: [Core defined Input=1] [Cursor Joystick=257] [Kempston Joystick=513] [Sinclair 1 Joystick=769] [Sinclair 2 Joystick=1025] [Timex 1 Joystick=1281] [Timex 2 Joystick=1537] [Fuller Joystick=1793] [Kempston Mouse=258] [Sinclair Keyboard=259]
+port 1: [Core defined Input=1] [Cursor Joystick=257] [Kempston Joystick=513] [Sinclair 1 Joystick=769] [Sinclair 2 Joystick=1025] [Timex 1 Joystick=1281] [Timex 2 Joystick=1537] [Fuller Joystick=1793] [Kempston Mouse=258] [Sinclair Keyboard=259]
+port 2: [Core defined Input=1] [Cursor Joystick=257] [Kempston Joystick=513] [Sinclair 1 Joystick=769] [Sinclair 2 Joystick=1025] [Timex 1 Joystick=1281] [Timex 2 Joystick=1537] [Fuller Joystick=1793] [Kempston Mouse=258] [Sinclair Keyboard=259]

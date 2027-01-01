@@ -1,0 +1,44 @@
+snes9x_aspect = 4:3|4:3 scaled|uncorrected|auto|ntsc|pal
+snes9x_audio_interpolation = gaussian|cubic|sinc|none|linear
+snes9x_blargg = disabled|monochrome|rf|composite|s-video|rgb
+snes9x_block_invalid_vram_access = enabled|disabled
+snes9x_echo_buffer_hack = disabled|enabled
+snes9x_gfx_transp = enabled|disabled
+snes9x_hires_blend = disabled|merge|blur
+snes9x_justifier1_color = Blue|Blue (blend)|Violet|Violet (blend)|Pink|Pink (blend)|Purple|Purple (blend)|Black|Black (blend)|25% Grey|25% Grey (blend)|50% Grey|50% Grey (blend)|75% Grey|75% Grey (blend)|White|White (blend)|Red|Red (blend)|Orange|Orange (blend)|Yellow|Yellow (blend)|Green|Green (blend)|Cyan|Cyan (blend)|Sky|Sky (blend)
+snes9x_justifier1_crosshair = 4|0|1|2|3|5|6|7|8|9|10|11|12|13|14|15|16
+snes9x_justifier2_color = Pink|Pink (blend)|Purple|Purple (blend)|Black|Black (blend)|25% Grey|25% Grey (blend)|50% Grey|50% Grey (blend)|75% Grey|75% Grey (blend)|White|White (blend)|Red|Red (blend)|Orange|Orange (blend)|Yellow|Yellow (blend)|Green|Green (blend)|Cyan|Cyan (blend)|Sky|Sky (blend)|Blue|Blue (blend)|Violet|Violet (blend)
+snes9x_justifier2_crosshair = 4|0|1|2|3|5|6|7|8|9|10|11|12|13|14|15|16
+snes9x_layer_1 = enabled|disabled
+snes9x_layer_2 = enabled|disabled
+snes9x_layer_3 = enabled|disabled
+snes9x_layer_4 = enabled|disabled
+snes9x_layer_5 = enabled|disabled
+snes9x_lightgun_mode = Lightgun|Touchscreen
+snes9x_mode7_hires = disabled|2x|4x|2x_hv|4x_hv
+snes9x_mode7_hires_bilinear = disabled|stable|smooth
+snes9x_msu1_enhanced_audio = enabled|disabled
+snes9x_overclock_cycles = disabled|light|compatible|max
+snes9x_overclock_superfx = 100%|50%|60%|70%|80%|90%|150%|200%|250%|300%|350%|400%|450%|500%
+snes9x_overscan = enabled|12_pixels|16_pixels|auto|disabled
+snes9x_randomize_memory = disabled|enabled
+snes9x_reduce_sprite_flicker = disabled|enabled
+snes9x_region = auto|ntsc|pal
+snes9x_rifle_color = White|White (blend)|Red|Red (blend)|Orange|Orange (blend)|Yellow|Yellow (blend)|Green|Green (blend)|Cyan|Cyan (blend)|Sky|Sky (blend)|Blue|Blue (blend)|Violet|Violet (blend)|Pink|Pink (blend)|Purple|Purple (blend)|Black|Black (blend)|25% Grey|25% Grey (blend)|50% Grey|50% Grey (blend)|75% Grey|75% Grey (blend)
+snes9x_rifle_crosshair = 2|0|1|3|4|5|6|7|8|9|10|11|12|13|14|15|16
+snes9x_sndchan_volume_1 = 100|0|10|20|30|40|50|60|70|80|90
+snes9x_sndchan_volume_2 = 100|0|10|20|30|40|50|60|70|80|90
+snes9x_sndchan_volume_3 = 100|0|10|20|30|40|50|60|70|80|90
+snes9x_sndchan_volume_4 = 100|0|10|20|30|40|50|60|70|80|90
+snes9x_sndchan_volume_5 = 100|0|10|20|30|40|50|60|70|80|90
+snes9x_sndchan_volume_6 = 100|0|10|20|30|40|50|60|70|80|90
+snes9x_sndchan_volume_7 = 100|0|10|20|30|40|50|60|70|80|90
+snes9x_sndchan_volume_8 = 100|0|10|20|30|40|50|60|70|80|90
+snes9x_superfx_timing = compat|hardware
+snes9x_superscope_color = White|White (blend)|Red|Red (blend)|Orange|Orange (blend)|Yellow|Yellow (blend)|Green|Green (blend)|Cyan|Cyan (blend)|Sky|Sky (blend)|Blue|Blue (blend)|Violet|Violet (blend)|Pink|Pink (blend)|Purple|Purple (blend)|Black|Black (blend)|25% Grey|25% Grey (blend)|50% Grey|50% Grey (blend)|75% Grey|75% Grey (blend)
+snes9x_superscope_crosshair = 2|0|1|3|4|5|6|7|8|9|10|11|12|13|14|15|16
+snes9x_superscope_reverse_buttons = disabled|enabled
+snes9x_up_down_allowed = disabled|enabled
+port 0: [None=0] [SNES Joypad=1] [SNES Mouse=2] [Multitap=257]
+port 1: [None=0] [SNES Joypad=1] [SNES Mouse=2] [Multitap=257] [SuperScope=260] [Justifier=516] [M.A.C.S. Rifle=1028]
+port 2: [None=0] [SNES Joypad=1] [Justifier (2P)=772]
